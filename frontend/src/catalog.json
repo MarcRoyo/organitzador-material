@@ -391,5 +391,179 @@
     "slug": "panys-electrics",
     "label": "Panys electrics",
     "parent": "portes-finestres"
+  },
+  {
+    "slug": "material-bicicleta",
+    "label": "Material bicicleta"
+  },
+  {
+    "slug": "caballets",
+    "label": "Caballets",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "tijes",
+    "label": "Tijes i tijes telescòpiques",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "manillars",
+    "label": "Manillars",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "llums-frontals",
+    "label": "Llums i frontals",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "adaptadors-frontals",
+    "label": "Adaptadors per frontals i per llums",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "cables-fundes",
+    "label": "Cables i fundes",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "seients",
+    "label": "Seients",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "plats-bieles",
+    "label": "Plats i bieles",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "bosses-seient",
+    "label": "Bosses darrere del seient",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "manetes-frens-hidraulic",
+    "label": "Manetes i frens hidràulics",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "potencies",
+    "label": "Potencies",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "manetes-fre",
+    "label": "Manetes de fre",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "manetes-canvi-tija",
+    "label": "Manetes de canvi i de tija",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "protector-biketrial",
+    "label": "Protector per biketrial",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "cadenes",
+    "label": "Cadenes",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "porta-bidons",
+    "label": "Porta bidons",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "canvis-desviadors",
+    "label": "Canvis i desvidadors de plats",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "tanques-roda",
+    "label": "Tanques per la roda",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "cantilevers-frens-pastilles",
+    "label": "Cantilevers frens pastilles",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "punys",
+    "label": "Punys",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "conta-quilometres",
+    "label": "Conta-quilòmetres i adaptadors gps i llums",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "reflectors-bocines",
+    "label": "Reflectors i bocines",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "manxes",
+    "label": "Manxes",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "espumes-casc",
+    "label": "Espumes per el casc",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "pastilles-fre",
+    "label": "Pastilles per el fre hidràulic gastades",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "nuclis-pinyons",
+    "label": "Nuclis de piñons de la roda",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "pinyons",
+    "label": "Piñons de la roda",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "direccions",
+    "label": "Direccions i peces tub direcció",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "bisos-varis",
+    "label": "Bisos i peces petites per classificar",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "pedals",
+    "label": "Pedals i pedals automàtics",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "cales",
+    "label": "Cales de pedal i accessoris de cala",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "peces-coberta",
+    "label": "Fons coberta, peces tubeless i derivats",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "kits-purgat-fre",
+    "label": "Kits purgat frens hidràulics (excepte oli)",
+    "parent": "material-bicicleta"
+  },
+  {
+    "slug": "fundes-ulleres",
+    "label": "Fundes per ulleres de sol, petites ulleres i derivats",
+    "parent": "material-bicicleta"
   }
 ]

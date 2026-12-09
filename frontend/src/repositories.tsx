@@ -77,7 +77,7 @@ export function Repositories({ repositories, repository, sections, assignments }
         <section className="panel repository-panel">
           <div className="panel-heading"><h2>Asignaciones del catálogo</h2></div>
           <div className="admin-content">
-            <ul className="stored-materials">
+            <ul className="stored-materials catalog-assignment-list">
               {rules.map((assignment) => {
                 const { category, subcategory, product } = assignmentTarget(assignment, sections);
                 if (!category) return null;
@@ -85,10 +85,17 @@ export function Repositories({ repositories, repository, sections, assignments }
                 return (
                   <li key={assignmentKey(assignment)}>
                     <div>
-                      <a className="repository-link" href={`/${target.slug}${product ? `#ficha-${encodeURIComponent(product.reference)}` : ""}`}>
-                        {product?.name ?? target.label}
+                      <a className="repository-link" href={`/${target.slug}`}>
+                        {subcategory ? `${category.label} / ${subcategory.label}` : category.label}
                       </a>
-                      <small>{product ? `${category.label} / ${target.label} · ${product.reference}` : subcategory ? `${category.label} · Categoría secundaria completa` : "Categoría principal completa"}</small>
+                      {product && <small>{product.reference}</small>}
+                    </div>
+                    <div>
+                      {product ? (
+                        <a className="repository-link" href={`/${target.slug}#ficha-${encodeURIComponent(product.reference)}`}>
+                          {product.name}
+                        </a>
+                      ) : subcategory ? "Categoría secundaria completa" : "Categoría principal completa"}
                     </div>
                   </li>
                 );
