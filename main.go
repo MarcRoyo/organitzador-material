@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"log"
 	"net/http"
@@ -14,6 +15,7 @@ import (
 
 type config struct {
 	WebContentPath string `yaml:"web_content_path"`
+	DeltaDataPath  string `yaml:"delta_data_path"`
 }
 
 func loadConfig(path string) (config, error) {
@@ -32,6 +34,12 @@ func loadConfig(path string) (config, error) {
 		return config{}, fmt.Errorf("web_content_path must resolve to a directory; set WEB_CONTENT_PATH")
 	}
 
+	cfg.DeltaDataPath = strings.TrimSpace(os.ExpandEnv(cfg.DeltaDataPath))
+	if cfg.DeltaDataPath == "" {
+		cfg.DeltaDataPath = filepath.Join(cfg.WebContentPath, "data")
+	} else if !filepath.IsAbs(cfg.DeltaDataPath) {
+		cfg.DeltaDataPath = filepath.Join(filepath.Dir(path), cfg.DeltaDataPath)
+	}
 	return cfg, nil
 }
 
@@ -51,11 +59,29 @@ func main() {
 	}
 	dataPath := os.Getenv("MATERIALS_DATA_PATH")
 	if dataPath == "" {
-		dataPath = filepath.Join(contentPath, "data", "materials.json")
+		dataPath = filepath.Join(cfg.DeltaDataPath, "materials.json")
 	}
 	store, err := newMaterialStore(dataPath)
 	if err != nil {
 		log.Fatalf("failed to initialize materials store: %v", err)
+	}
+
+	catalogPath := os.Getenv("CATALOG_DATA_PATH")
+	if catalogPath == "" {
+		catalogPath = filepath.Join(filepath.Dir(dataPath), "catalog.json")
+	}
+	catalog, err := newCatalogStore(catalogPath)
+	if err != nil {
+		log.Fatalf("failed to initialize catalog: %v", err)
+	}
+
+	repositories, err := loadRepositories(filepath.Join(filepath.Dir(dataPath), "repositories.delta"))
+	if err != nil {
+		log.Fatalf("failed to initialize repositories: %v", err)
+	}
+	assignments, err := newAssignmentStore(filepath.Join(filepath.Dir(dataPath), "repository_assignments.delta"))
+	if err != nil {
+		log.Fatalf("failed to initialize repository assignments: %v", err)
 	}
 
 	// Create a Gin router with default middleware (logger and recovery)
@@ -69,15 +95,24 @@ func main() {
 
 	// Serve the same React entry point for the inventory and catalog pages.
 	portalIndex := filepath.Join(staticPath, "portal", "index.html")
-	for _, path := range []string{
-		"/", "/catalogo", "/index",
-		"/climatizacion", "/electrodomesticos", "/fontaneria", "/portes-finestres",
-		"/accesorios-caldera-gas", "/accesorios-fontaneria", "/accesorios-radiadores",
-		"/evacuacion-agua", "/griferia-paso", "/juntas", "/latiguillos",
-		"/sifones-desague", "/sumideros", "/valvulas-desague", "/wc-mecanismos-cisterna",
-	} {
+	for _, path := range []string{"/", "/catalogo", "/index", "/admin", "/repositorios"} {
 		r.StaticFile(path, portalIndex)
 	}
+	registerCatalogRoutes(r, catalog)
+	registerAssignmentRoutes(r, assignments, catalog, repositories)
+
+	r.GET("/api/repositories", func(c *gin.Context) {
+		c.JSON(http.StatusOK, repositories)
+	})
+	r.GET("/repositorios/:reference", func(c *gin.Context) {
+		for _, repository := range repositories {
+			if repository.Reference == c.Param("reference") {
+				c.File(portalIndex)
+				return
+			}
+		}
+		c.AbortWithStatus(http.StatusNotFound)
+	})
 
 	// Define a simple GET endpoint
 	r.GET("/ping", func(c *gin.Context) {
@@ -96,6 +131,12 @@ func main() {
 			return
 		}
 
+		category, valid := catalog.resolveMaterialCategory(input.Category, input.CatalogSection)
+		if !valid {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "invalid catalog classification"})
+			return
+		}
+		input.Category = category
 		material, err := store.Add(input)
 		if err != nil {
 			log.Printf("failed to save material: %v", err)
@@ -105,15 +146,40 @@ func main() {
 		c.JSON(http.StatusCreated, material)
 	})
 
+	r.PATCH("/api/materials/:id", func(c *gin.Context) {
+		var input materialPlacement
+		if err := c.ShouldBindJSON(&input); err != nil {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "invalid material placement"})
+			return
+		}
+		category, valid := catalog.resolveMaterialCategory(input.Category, input.CatalogSection)
+		if !valid {
+			c.JSON(http.StatusBadRequest, gin.H{"error": "invalid catalog classification"})
+			return
+		}
+		input.Category = category
+		material, err := store.updatePlacement(c.Param("id"), input)
+		if errors.Is(err, errMaterialNotFound) {
+			c.JSON(http.StatusNotFound, gin.H{"error": "material not found"})
+			return
+		}
+		if err != nil {
+			log.Printf("failed to update material placement: %v", err)
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "could not update material"})
+			return
+		}
+		c.JSON(http.StatusOK, material)
+	})
+
+	r.GET("/backup", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "backup.html", gin.H{"title": "Organitzador Material - Portal"})
+	})
 	r.GET("/:name", func(c *gin.Context) {
-		name := c.Param("name") + ".html"
-		if _, err := os.Stat(filepath.Join(templatesPath, name)); os.IsNotExist(err) {
+		if !catalog.contains(c.Param("name")) {
 			c.AbortWithStatus(http.StatusNotFound)
 			return
 		}
-		c.HTML(http.StatusOK, name, gin.H{
-			"title": "Organitzador Material - Portal",
-		})
+		c.File(portalIndex)
 	})
 
 	port := os.Getenv("PORT")

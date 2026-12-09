@@ -2,11 +2,29 @@ version: '3'
 
 tasks:
   build:
-    desc: Build the Go server and React frontend image
+    desc: Construye la imagen del portal
     cmds:
       - docker compose build
 
   run:
-    desc: Build and run the portal with Docker Compose
+    desc: Arranca el portal en segundo plano y muestra su dirección
+    silent: true
     cmds:
-      - docker compose up --build
+      - docker compose up --build --detach
+      - |
+        port_mapping=$(docker compose port web 8080) || exit 1
+        port=${port_mapping##*:}
+        host_ip=$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{for (i=1; i<NF; i++) if ($i=="src") {print $(i+1); exit}}')
+        if [ -z "$host_ip" ]; then
+          host_ip=$(hostname -I 2>/dev/null | awk '{for (i=1; i<=NF; i++) if ($i ~ /^[0-9.]+$/) {print $i; exit}}')
+        fi
+        printf 'Portal local: http://127.0.0.1:%s\n' "$port"
+        if [ -n "$host_ip" ] && [ "$host_ip" != "127.0.0.1" ]; then
+          printf 'Portal en la red: http://%s:%s\n' "$host_ip" "$port"
+        fi
+        printf 'Logs: task logs\n'
+
+  logs:
+    desc: Sigue los logs del portal
+    cmds:
+      - docker compose logs --follow web

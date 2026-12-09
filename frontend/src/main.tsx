@@ -1,7 +1,8 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowDownRight,
+  ArrowLeft,
   ArrowUpRight,
   Boxes,
   Check,
@@ -12,42 +13,35 @@ import {
   DoorOpen,
   Grid2X2,
   MapPin,
+  Maximize2,
   Package,
   PackagePlus,
-  Plus,
+  Settings,
   Search,
   Snowflake,
   Wrench,
   X,
   Zap,
 } from "lucide-react";
-import { catalogSections } from "./catalog";
+import { Admin } from "./admin";
+import { AssignmentAdmin, assignmentTarget, RepositoryLinks, type RepositoryAssignment } from "./assignments";
+import { productImage, type CatalogProduct, type CatalogSection } from "./catalog";
+import { CatalogMaterials, MaterialLocation, materialClassification, useMaterials, type Repository } from "./inventory";
+import { Repositories } from "./repositories";
 import "./styles.css";
 
-type Material = {
-  id: string;
-  name: string;
-  category: string;
-  reference?: string;
-  quantity: number;
-  unit?: string;
-  location?: string;
-  notes?: string;
-  created_at: string;
+const categoryIcons: Partial<Record<string, typeof Package>> = {
+  climatizacion: Snowflake,
+  fontaneria: Wrench,
+  electrodomesticos: Zap,
+  "portes-finestres": DoorOpen,
 };
 
-const categoryLinks = [
-  { label: "Climatización", href: "/climatizacion", Icon: Snowflake },
-  { label: "Fontanería", href: "/fontaneria", Icon: Wrench },
-  { label: "Electrodomésticos", href: "/electrodomesticos", Icon: Zap },
-  { label: "Puertas y ventanas", href: "/portes-finestres", Icon: DoorOpen },
-];
-
-const catalogItems = [
-  { name: "Tapones de radiador", href: "/accesorios-radiadores", image: "taponesradiador.jpg", category: "Climatización" },
-  { name: "Válvula de palomilla", href: "/griferia-paso", image: "valvulapalomilla.jpeg", category: "Fontanería" },
-  { name: "Racor de latón", href: "/accesorios-fontaneria", image: "racor38.webp", category: "Fontanería" },
-  { name: "Flexos de ducha", href: "/latiguillos", image: "flexos-ducha.jpeg", category: "Fontanería" },
+const featuredReferences = [
+  "tapones-radiadores",
+  "valvula-palomilla",
+  "racores-laton-38",
+  "flexos-ducha",
 ];
 
 function formatDate(value: string) {
@@ -55,7 +49,10 @@ function formatDate(value: string) {
 }
 
 type PortalLayoutProps = {
+  categories: CatalogSection[];
   activeCategory?: string;
+  admin?: boolean;
+  repositoryView?: boolean;
   apiError?: string;
   breadcrumb: ReactNode;
   catalog?: boolean;
@@ -63,7 +60,7 @@ type PortalLayoutProps = {
   children: ReactNode;
 };
 
-function PortalLayout({ activeCategory, apiError, breadcrumb, catalog, currentCategory, children }: PortalLayoutProps) {
+function PortalLayout({ categories, activeCategory, admin, repositoryView, apiError, breadcrumb, catalog, currentCategory, children }: PortalLayoutProps) {
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -72,23 +69,35 @@ function PortalLayout({ activeCategory, apiError, breadcrumb, catalog, currentCa
           <span className="brand-name">organitzador<span>material</span></span>
         </a>
 
-        <div className="sidebar-group">
+        <div className="sidebar-group workspace-group">
           <p className="sidebar-label">ESPACIO DE TRABAJO</p>
-          <a className={activeCategory || catalog ? "nav-link" : "nav-link is-active"} aria-current={catalog ? undefined : "page"} href="/">
+          <a className={catalog || admin || repositoryView ? "nav-link" : "nav-link is-active"} aria-current={catalog || admin || repositoryView ? undefined : "page"} href="/">
             <Grid2X2 size={18} /><span>Resumen</span><ChevronRight className="nav-chevron" size={15} />
+          </a>
+          <a className={repositoryView ? "nav-link is-active" : "nav-link"} aria-current={repositoryView ? "location" : undefined} href="/repositorios">
+            <Boxes size={18} /><span>Repositorios</span>
           </a>
         </div>
 
         <div className="sidebar-group category-nav">
           <p className="sidebar-label">CATÁLOGO</p>
-          {categoryLinks.map(({ label, href, Icon }) => (
-            <a className={activeCategory === href ? "nav-link is-active" : "nav-link"} aria-current={activeCategory === href ? (currentCategory ? "page" : "location") : undefined} href={href} key={href}>
-              <Icon size={18} /><span>{label}</span><ArrowUpRight className="nav-external" size={14} />
-            </a>
-          ))}
+          {categories.map(({ slug, label }) => {
+            const Icon = categoryIcons[slug] ?? Package;
+            return (
+              <a className={activeCategory === slug ? "nav-link is-active" : "nav-link"} aria-current={activeCategory === slug ? (currentCategory ? "page" : "location") : undefined} href={`/${slug}`} key={slug}>
+                <Icon size={18} /><span>{label}</span><ArrowUpRight className="nav-external" size={14} />
+              </a>
+            );
+          })}
         </div>
 
-        {!catalog && <div className="sidebar-bottom">
+        <div className="sidebar-group admin-nav">
+          <a className={admin ? "nav-link is-active" : "nav-link"} aria-current={admin ? "page" : undefined} href="/admin">
+            <Settings size={18} /><span>Admin</span>
+          </a>
+        </div>
+
+        {!catalog && !admin && !repositoryView && <div className="sidebar-bottom">
           <div className="connection-state">
             {apiError ? <CircleAlert size={16} /> : <CircleCheck size={16} />}
             <span>{apiError ? "API sin conexión" : "Inventario conectado"}</span>
@@ -115,90 +124,36 @@ function PortalLayout({ activeCategory, apiError, breadcrumb, catalog, currentCa
   );
 }
 
-function Inventory() {
-  const [materials, setMaterials] = useState<Material[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [apiError, setApiError] = useState("");
+function Inventory({ sections, repositories }: { sections: CatalogSection[]; repositories: Repository[] }) {
+  const { materials, loading, error: apiError, reload: loadMaterials } = useMaterials();
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("Todas las categorías");
-  const [formOpen, setFormOpen] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const [notice, setNotice] = useState("");
 
-  async function loadMaterials() {
-    setLoading(true);
-    try {
-      const response = await fetch("/api/materials");
-      if (!response.ok) throw new Error("No se pudo conectar con el inventario.");
-      const records = (await response.json()) as Material[];
-      setMaterials(Array.isArray(records) ? records : []);
-      setApiError("");
-    } catch (error) {
-      setApiError(error instanceof Error ? error.message : "Error al cargar los materiales.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    void loadMaterials();
-  }, []);
-
-  const categoryOptions = [...new Set([...categoryLinks.map((item) => item.label), ...materials.map((item) => item.category)])];
+  const categories = sections.filter(({ parent }) => !parent);
+  const categoryLabel = (material: typeof materials[number]) => materialClassification(material, sections).category?.label ?? material.category;
+  const categoryOptions = [...new Set([...categories.map(({ label }) => label), ...materials.map(categoryLabel)])];
+  const featured = featuredReferences.flatMap((reference) => {
+    const section = sections.find(({ products }) => products?.some((product) => product.reference === reference));
+    const product = section?.products?.find((item) => item.reference === reference);
+    const category = categories.find(({ slug }) => slug === section?.parent);
+    return section && product && category ? [{ product, section, category }] : [];
+  });
   const filteredMaterials = materials
-    .filter((material) => categoryFilter === "Todas las categorías" || material.category === categoryFilter)
-    .filter((material) => `${material.name} ${material.reference ?? ""} ${material.location ?? ""} ${material.category}`.toLowerCase().includes(search.toLowerCase()))
+    .filter((material) => categoryFilter === "Todas las categorías" || categoryLabel(material) === categoryFilter)
+    .filter((material) => `${material.name} ${material.reference ?? ""} ${material.location ?? ""} ${categoryLabel(material)}`.toLowerCase().includes(search.toLowerCase()))
     .sort((left, right) => Date.parse(right.created_at) - Date.parse(left.created_at));
   const totalUnits = materials.reduce((sum, material) => sum + material.quantity, 0);
   const categoriesInUse = new Set(materials.map((material) => material.category)).size;
   const withoutLocation = materials.filter((material) => !material.location?.trim()).length;
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSaving(true);
-    const formData = new FormData(event.currentTarget);
-    const payload = {
-      name: String(formData.get("name") ?? "").trim(),
-      category: String(formData.get("category") ?? ""),
-      reference: String(formData.get("reference") ?? "").trim(),
-      quantity: Number(formData.get("quantity") ?? 0),
-      unit: String(formData.get("unit") ?? "unidades"),
-      location: String(formData.get("location") ?? "").trim(),
-      notes: String(formData.get("notes") ?? "").trim(),
-    };
-
-    try {
-      const response = await fetch("/api/materials", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (!response.ok) throw new Error("No se pudo guardar el material.");
-      const created = (await response.json()) as Material;
-      setMaterials((current) => [created, ...current]);
-      setFormOpen(false);
-      setNotice("Material añadido al inventario");
-      window.setTimeout(() => setNotice(""), 3500);
-    } catch (error) {
-      setNotice(error instanceof Error ? error.message : "Error al guardar el material.");
-      window.setTimeout(() => setNotice(""), 4500);
-    } finally {
-      setSaving(false);
-    }
-  }
-
   return (
-    <>
-      <PortalLayout apiError={apiError} breadcrumb={<><span>Inventario</span><ChevronRight size={15} /><strong>Resumen</strong></>}>
+    <PortalLayout categories={categories} apiError={apiError} breadcrumb={<><span>Inventario</span><ChevronRight size={15} /><strong>Resumen</strong></>}>
           <header className="page-heading">
             <div>
               <p className="eyebrow">CONTROL DE ALMACÉN <span>·</span> {new Intl.DateTimeFormat("es-ES", { weekday: "long", day: "numeric", month: "long" }).format(new Date()).toUpperCase()}</p>
               <h1>Inventario <span>en orden.</span></h1>
               <p className="page-subtitle">Todo el material del taller, en un solo lugar.</p>
             </div>
-            <button className="primary-button" onClick={() => setFormOpen(true)} type="button">
-              <Plus size={18} strokeWidth={2.5} /> Nuevo material
-            </button>
           </header>
 
           {apiError && (
@@ -265,10 +220,10 @@ function Inventory() {
                     {filteredMaterials.map((material) => (
                       <tr key={material.id}>
                         <td data-label="Material"><span className="material-name">{material.name}</span>{material.notes && <span className="material-notes">{material.notes}</span>}</td>
-                        <td data-label="Categoría"><span className="category-tag">{material.category}</span></td>
+                        <td data-label="Categoría"><span className="category-tag">{categoryLabel(material)}</span></td>
                         <td data-label="Referencia"><span className="reference-value">{material.reference || "—"}</span></td>
                         <td data-label="Stock"><span className="stock-value">{material.quantity} <small>{material.unit || "uds."}</small></span></td>
-                        <td data-label="Ubicación"><span className="location-value"><MapPin size={13} />{material.location || "Sin asignar"}</span></td>
+                        <td data-label="Ubicación"><span className="location-value"><MapPin size={13} /><MaterialLocation location={material.location} repositories={repositories} /></span></td>
                         <td data-label="Alta"><span className="date-value">{formatDate(material.created_at)}</span></td>
                       </tr>
                     ))}
@@ -278,8 +233,7 @@ function Inventory() {
                   <div className="empty-state">
                     <span className="empty-icon"><PackagePlus size={23} /></span>
                     <strong>{materials.length === 0 ? "Aún no hay materiales" : "No hay resultados"}</strong>
-                    <span>{materials.length === 0 ? "Añade una referencia para empezar el registro." : "Prueba con otro término o categoría."}</span>
-                    {materials.length === 0 && <button className="inline-action" onClick={() => setFormOpen(true)} type="button">Añadir primer material <ArrowUpRight size={14} /></button>}
+                    <span>{materials.length === 0 ? "Consulta las fichas del catálogo mientras el inventario está vacío." : "Prueba con otro término o categoría."}</span>
                   </div>
                 )}
                 {loading && <div className="loading-state">Cargando inventario…</div>}
@@ -293,10 +247,10 @@ function Inventory() {
                 <a aria-label="Abrir catálogo" className="round-link" href="/catalogo"><ArrowUpRight size={17} /></a>
               </div>
               <div className="catalog-list">
-                {catalogItems.map((item, index) => (
-                  <a className="catalog-item" href={item.href} key={item.name}>
-                    <span className={`catalog-image catalog-image-${index + 1}`}><img alt="" loading="lazy" src={`/assets/img/${item.image}`} /></span>
-                    <span className="catalog-copy"><strong>{item.name}</strong><small>{item.category}</small></span>
+                {featured.map(({ product, section, category }, index) => (
+                  <a className="catalog-item" href={`/${section.slug}`} key={product.reference}>
+                    <span className={`catalog-image catalog-image-${index + 1}`}><img alt="" loading="lazy" src={productImage(product.image)} /></span>
+                    <span className="catalog-copy"><strong>{product.name}</strong><small>{category.label}</small></span>
                     <ArrowUpRight className="catalog-arrow" size={15} />
                   </a>
                 ))}
@@ -306,105 +260,212 @@ function Inventory() {
             </aside>
           </div>
 
-      </PortalLayout>
-
-      {formOpen && (
-        <div className="dialog-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setFormOpen(false); }}>
-          <section aria-labelledby="form-title" aria-modal="true" className="material-dialog" role="dialog">
-            <header className="dialog-header">
-              <div><p className="section-kicker">NUEVA REFERENCIA</p><h2 id="form-title">Añadir material</h2></div>
-              <button aria-label="Cerrar formulario" className="close-button" onClick={() => setFormOpen(false)} type="button"><X size={19} /></button>
-            </header>
-            <form className="material-form" onSubmit={handleSubmit}>
-              <label className="form-field form-full"><span>Nombre del material <b>*</b></span><input autoFocus maxLength={120} name="name" placeholder="Ej. Válvula de paso" required /></label>
-              <label className="form-field"><span>Categoría <b>*</b></span><select defaultValue="Fontanería" name="category" required>{categoryLinks.map((item) => <option key={item.label}>{item.label}</option>)}</select></label>
-              <label className="form-field"><span>Referencia</span><input maxLength={120} name="reference" placeholder="Ej. VP-38" /></label>
-              <label className="form-field"><span>Cantidad</span><input defaultValue="1" min="0" name="quantity" type="number" /></label>
-              <label className="form-field"><span>Unidad</span><select defaultValue="unidades" name="unit"><option>unidades</option><option>cajas</option><option>metros</option><option>pares</option></select></label>
-              <label className="form-field form-full"><span>Ubicación</span><input maxLength={120} name="location" placeholder="Ej. Estantería B · Nivel 2" /></label>
-              <label className="form-field form-full"><span>Notas</span><textarea maxLength={1000} name="notes" placeholder="Detalles útiles para el equipo" rows={3} /></label>
-              <div className="form-actions"><button className="cancel-button" onClick={() => setFormOpen(false)} type="button">Cancelar</button><button className="primary-button" disabled={saving} type="submit"><Plus size={17} />{saving ? "Guardando…" : "Guardar material"}</button></div>
-            </form>
-          </section>
-        </div>
-      )}
-
-      {notice && <div className="toast" role="status"><CircleCheck size={18} />{notice}</div>}
-    </>
+    </PortalLayout>
   );
 }
 
-function Catalog() {
-  const path = window.location.pathname.replace(/\/$/, "");
-  const category = categoryLinks.find(({ href }) =>
-    href === path || catalogSections[href.slice(1)].some(({ slug }) => `/${slug}` === path),
+function ProductViewer({ product, close }: { product: CatalogProduct; close: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const viewer = dialog.current;
+    viewer?.showModal();
+    return () => viewer?.close();
+  }, []);
+
+  function closeViewer() {
+    dialog.current?.close();
+    close();
+  }
+
+  return (
+    <dialog aria-labelledby="product-title" className="product-viewer" ref={dialog} onCancel={(event) => { event.preventDefault(); closeViewer(); }}
+      onClick={(event) => { if (event.target === event.currentTarget) closeViewer(); }}>
+      <div className="product-viewer-content">
+        <button aria-label="Cerrar ficha" className="close-button" onClick={closeViewer} type="button"><X size={21} /></button>
+        <img alt={product.name} src={productImage(product.image)} />
+        <div className="product-viewer-copy">
+          <h2 id="product-title">{product.name}</h2>
+          <p>Referencia <code>{product.reference}</code></p>
+        </div>
+      </div>
+    </dialog>
   );
-  const sections = category ? catalogSections[category.href.slice(1)] : [];
-  const section = sections.find(({ slug }) => `/${slug}` === path);
-  const title = section?.label ?? category?.label ?? "Catálogo";
+}
+
+function Catalog({ sections, loading, error, repositories, assignments, assignmentsError }: {
+  sections: CatalogSection[];
+  loading: boolean;
+  error: string;
+  repositories: Repository[];
+  assignments: RepositoryAssignment[];
+  assignmentsError: string;
+}) {
+  const [product, setProduct] = useState<CatalogProduct>();
+  const productTrigger = useRef<HTMLButtonElement>(null);
+  const path = window.location.pathname.replace(/\/$/, "");
+  const categories = sections.filter(({ parent }) => !parent);
+  const current = sections.find(({ slug }) => `/${slug}` === path);
+  const category = current?.parent ? categories.find(({ slug }) => slug === current.parent) : current;
+  const isIndex = path === "/catalogo" || path === "/index";
+  const tiles = isIndex ? categories : sections.filter(({ parent }) => current && parent === current.slug);
+  const title = current?.label ?? "Catálogo";
+  const back = current?.parent ? `/${current.parent}` : current ? "/catalogo" : "/";
 
   useEffect(() => {
     document.title = `Organitzador Material | ${title}`;
   }, [title]);
 
-  const breadcrumb = category ? (
+  const targetReference = current?.products?.find(({ reference }) =>
+    location.hash === `#ficha-${encodeURIComponent(reference)}`,
+  )?.reference;
+  useEffect(() => {
+    if (targetReference) document.getElementById(`ficha-${targetReference}`)?.scrollIntoView({ block: "nearest" });
+  }, [targetReference]);
+
+  const breadcrumb = current ? (
     <>
       <a href="/catalogo">Catálogo</a><ChevronRight aria-hidden="true" size={15} />
-      {section ? (
-        <><a href={category.href}>{category.label}</a><ChevronRight aria-hidden="true" size={15} /><strong>{title}</strong></>
-      ) : <strong>{title}</strong>}
+      {current.parent && category && <><a href={`/${category.slug}`}>{category.label}</a><ChevronRight aria-hidden="true" size={15} /></>}
+      <strong>{title}</strong>
     </>
   ) : <strong>Catálogo</strong>;
 
   return (
-    <PortalLayout activeCategory={category?.href} breadcrumb={breadcrumb} catalog currentCategory={!section}>
+    <PortalLayout categories={categories} activeCategory={category?.slug} breadcrumb={breadcrumb} catalog currentCategory={category === current}>
+      <a className="back-link" href={back} onClick={(event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (history.length > 1 && document.referrer.startsWith(`${location.origin}/`) && document.referrer !== location.href) {
+          event.preventDefault();
+          history.back();
+        }
+      }}><ArrowLeft aria-hidden="true" size={17} /> Volver</a>
       <header className="page-heading"><h1>{title}</h1></header>
 
-      {!category && (
+      {loading && <p role="status">Cargando catálogo…</p>}
+      {error && <p role="alert">{error}</p>}
+      {assignmentsError && <p role="alert">{assignmentsError}</p>}
+      {current && category && <RepositoryLinks assignments={assignments} category={category.slug} subcategory={current.parent ? current.slug : undefined} />}
+      {!loading && !error && !current && !isIndex && <p>Esta sección ya no está disponible.</p>}
+      {!loading && !error && (isIndex || current) && tiles.length === 0 && !current?.products?.length && <p>Sin fichas disponibles.</p>}
+
+      {tiles.length > 0 && (
         <div className="catalog-grid">
-          {categoryLinks.map(({ href, label, Icon }) => (
-            <a className="catalog-tile" href={href} key={href}>
-              <span className="metric-icon"><Icon aria-hidden="true" size={20} /></span>
-              <strong>{label}</strong>
-              <ChevronRight aria-hidden="true" className="tile-chevron" size={18} />
-            </a>
-          ))}
+          {tiles.map(({ slug, label, parent, products }) => {
+            const Icon = categoryIcons[parent ?? slug] ?? Package;
+            return (
+              <a className="catalog-tile" href={`/${slug}`} key={slug}>
+                <span className="metric-icon"><Icon aria-hidden="true" size={20} /></span>
+                <span><strong>{label}</strong>{parent && !products?.length && <small>Sin fichas disponibles</small>}</span>
+                <ChevronRight aria-hidden="true" className="tile-chevron" size={18} />
+              </a>
+            );
+          })}
         </div>
       )}
 
-      {category && !section && (
+      {Boolean(current?.products?.length) && (
         <div className="catalog-grid">
-          {sections.map(({ slug, label, products }) => products ? (
-            <a className="catalog-tile" href={`/${slug}`} key={slug}>
-              <span className="metric-icon"><category.Icon aria-hidden="true" size={20} /></span>
-              <strong>{label}</strong>
-              <ChevronRight aria-hidden="true" className="tile-chevron" size={18} />
-            </a>
-          ) : (
-            <div className="catalog-tile catalog-tile-empty" key={slug}>
-              <span className="metric-icon"><category.Icon aria-hidden="true" size={20} /></span>
-              <span><strong>{label}</strong><small>Sin fichas disponibles</small></span>
+          {current?.products?.map((item) => (
+            <div className={item.reference === targetReference ? "catalog-product-entry is-targeted" : "catalog-product-entry"} id={`ficha-${item.reference}`} key={item.reference}>
+              <button aria-haspopup="dialog" className="catalog-product" onClick={(event) => { productTrigger.current = event.currentTarget; setProduct(item); }} type="button">
+                <img alt="" loading="lazy" src={productImage(item.image)} />
+                <span className="catalog-product-copy">
+                  <strong>{item.name}</strong>
+                  <small>Referencia <code>{item.reference}</code></small>
+                  <Maximize2 aria-hidden="true" size={17} />
+                </span>
+              </button>
+              {category && current && <RepositoryLinks assignments={assignments} category={category.slug} subcategory={current.slug} tertiary={item.reference} />}
             </div>
           ))}
         </div>
       )}
 
-      {section?.products && (
-        <div className="catalog-grid">
-          {section.products.map(({ name, reference, image }) => (
-            <article className="catalog-product" key={reference}>
-              <img alt="" loading="lazy" src={`/assets/img/${encodeURIComponent(image)}`} />
-              <div><h2>{name}</h2><p>Referencia <code>{reference}</code></p></div>
-            </article>
-          ))}
-        </div>
-      )}
+      {current && <CatalogMaterials section={current} sections={sections} repositories={repositories} />}
+      {product && <ProductViewer product={product} close={() => { setProduct(undefined); productTrigger.current?.focus(); }} />}
     </PortalLayout>
   );
 }
 
 function App() {
-  return window.location.pathname === "/" ? <Inventory /> : <Catalog />;
+  const [sections, setSections] = useState<CatalogSection[]>([]);
+  const [repositories, setRepositories] = useState<Repository[]>([]);
+  const [repositoriesLoading, setRepositoriesLoading] = useState(true);
+  const [repositoriesError, setRepositoriesError] = useState("");
+  const [assignments, setAssignments] = useState<RepositoryAssignment[]>([]);
+  const [assignmentsLoading, setAssignmentsLoading] = useState(true);
+  const [assignmentsError, setAssignmentsError] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const path = window.location.pathname.replace(/\/$/, "");
+
+  async function loadCatalog() {
+    try {
+      const response = await fetch("/api/catalog");
+      if (!response.ok) throw new Error("No se pudo cargar el catálogo.");
+      setSections(await response.json() as CatalogSection[]);
+      setError("");
+    } catch {
+      setError("No se pudo cargar el catálogo.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function loadAssignments() {
+    try {
+      const response = await fetch("/api/repository-assignments");
+      if (!response.ok) throw new Error();
+      setAssignments(await response.json() as RepositoryAssignment[]);
+      setAssignmentsError("");
+    } catch {
+      setAssignmentsError("No se pudieron cargar las asignaciones del catálogo.");
+    } finally {
+      setAssignmentsLoading(false);
+    }
+  }
+
+  useEffect(() => { void loadCatalog(); void loadAssignments(); }, []);
+
+  useEffect(() => {
+    fetch("/api/repositories")
+      .then(async (response) => {
+        if (!response.ok) throw new Error();
+        setRepositories(await response.json() as Repository[]);
+      })
+      .catch(() => setRepositoriesError("No se pudieron cargar los repositorios."))
+      .finally(() => setRepositoriesLoading(false));
+  }, []);
+
+  if (path === "") return <Inventory sections={sections} repositories={repositories} />;
+  const visibleAssignments = assignments.filter((assignment) => assignmentTarget(assignment, sections).available);
+  if (path === "/repositorios" || path.startsWith("/repositorios/")) {
+    const repository = repositories.find(({ reference }) => path === `/repositorios/${reference}`);
+    const title = repository?.reference ?? "Repositorios";
+    return (
+      <PortalLayout repositoryView categories={sections.filter(({ parent }) => !parent)} breadcrumb={repository
+        ? <><a href="/repositorios">Repositorios</a><ChevronRight aria-hidden="true" size={15} /><strong>{title}</strong></>
+        : <strong>Repositorios</strong>}>
+        {repository && <a className="back-link" href="/repositorios"><ArrowLeft aria-hidden="true" size={17} /> Volver a repositorios</a>}
+        <header className="page-heading"><div><h1>{title}</h1>{repository && <p className="page-subtitle" lang="ca">{repository.description}</p>}</div></header>
+        {repositoriesLoading ? <p role="status">Cargando repositorios…</p> : repositoriesError ? <p role="alert">{repositoriesError}</p> :
+          path !== "/repositorios" && !repository ? <p>Este repositorio no está disponible.</p> :
+          <Repositories repositories={repositories} repository={repository} sections={sections} assignments={visibleAssignments} />}
+        {assignmentsError && <p role="alert">{assignmentsError}</p>}
+      </PortalLayout>
+    );
+  }
+  if (path === "/admin") {
+    return (
+      <PortalLayout admin categories={sections.filter(({ parent }) => !parent)} breadcrumb={<strong>Admin</strong>}>
+        <AssignmentAdmin assignments={assignments} sections={sections} repositories={repositories} loading={loading || assignmentsLoading || repositoriesLoading}
+          error={assignmentsError || error || repositoriesError} reload={loadAssignments} />
+        <Admin sections={sections} loading={loading} error={error} reload={loadCatalog} repositories={repositories} />
+      </PortalLayout>
+    );
+  }
+  return <Catalog sections={sections} loading={loading} error={error} repositories={repositories} assignments={visibleAssignments} assignmentsError={assignmentsError} />;
 }
 
 export default App;
