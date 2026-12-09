@@ -32,6 +32,11 @@ permitiendo indicar una tabla directamente o un origen de migración `.json`.
 Si usas `MATERIALS_DATA_PATH`, su directorio también se usa para los
 repositorios y sus asignaciones.
 
+La web carga el catálogo mediante `GET /api/catalog` y los cambios de Admin
+se guardan en la tabla Delta `catalog.delta`. El archivo `seeds/catalog.json`
+se incorpora al backend y solo proporciona el catálogo inicial cuando todavía
+no hay una tabla Delta ni un JSON anterior que importar.
+
 ### Desarrollo local
 
 Con [Task](https://taskfile.dev/) instalado, puedes construir la imagen y

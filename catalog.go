@@ -15,7 +15,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-//go:embed frontend/src/catalog.json
+//go:embed seeds/catalog.json
 var defaultCatalog []byte
 
 const catalogSchema = `{"type":"struct","fields":[
