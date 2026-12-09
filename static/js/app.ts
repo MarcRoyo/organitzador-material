@@ -1,58 +1,21 @@
-//import { promises as fsp } from "fs";
-import { parse as yamlParse } from "yaml";
+document.addEventListener("DOMContentLoaded", () => {
+  const pingElement = document.getElementById("pingResult");
+  if (pingElement) {
+    void fetch("/ping")
+      .then((response) => response.json())
+      .then((payload: { message?: string }) => {
+        pingElement.textContent = `Ping response: ${payload.message ?? JSON.stringify(payload)}`;
+      })
+      .catch((error: unknown) => {
+        pingElement.textContent = `Ping failed: ${String(error)}`;
+      });
+  }
 
-interface APIsConfig {
-  apis: API[];
-}
+  const helloButton = document.getElementById("helloBtn");
+  const helloOutput = document.getElementById("helloOutput");
+  if (!(helloButton instanceof HTMLButtonElement) || !helloOutput) return;
 
-interface API {
-  name: string;
-  url: string;
-  proxies: string[];
-}
-
-let apisConfigContent: string;
-//apisConfigContent = fsp.readFile("apis-config.yml", {
-  //    encoding: "utf8",
-   // });
-
-apisConfigContent = `# apis-config.yml
-apis:
-  - name: API_1
-    url: "api1.example.com"
-    proxies:
-      - "proxy-a.com"
-      - "proxy-b.com"
-  
-  - name: API_2
-    url: "api2.example.com"
-    proxies:
-      - "proxy-c.com"
-      - "proxy-d.com"
-      - "proxy-e.com"
-  - ...
-`;
-const config = yamlParse(apisConfigContent) as APIsConfig;
-
-function greet(name: string): string {
-  return `${JSON.stringify(config, null, 2)}`;
-}
-
-document.addEventListener('DOMContentLoaded', function () {
-  const pingEl = document.getElementById('pingResult');
-  fetch('/ping')
-    .then(r => r.json())
-    .then(j => {
-      pingEl.textContent = 'Ping response: ' + (j.message || JSON.stringify(j));
-    })
-    .catch(e => {
-      pingEl.textContent = 'Ping failed: ' + e;
-    });
-
-  const helloBtn = document.getElementById('helloBtn');
-  const helloOutput = document.getElementById('helloOutput');
-  helloBtn.addEventListener('click', () => {
-    helloOutput.textContent = 'Hello from the static JS!';
-    console.log(greet('User'));
+  helloButton.addEventListener("click", () => {
+    helloOutput.textContent = "Hello from the static JS!";
   });
 });

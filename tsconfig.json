@@ -1,13 +1,21 @@
 {
     "compilerOptions": {
-        "module": "commonjs",
-        "target": "es2015",
-        "lib": [
-            "es2015",
-            "dom"
-        ]
+        "target": "ES2022",
+        "useDefineForClassFields": true,
+        "lib": ["ES2022", "DOM", "DOM.Iterable"],
+        "module": "ESNext",
+        "skipLibCheck": true,
+        "moduleResolution": "Bundler",
+        "allowImportingTsExtensions": true,
+        "resolveJsonModule": true,
+        "isolatedModules": true,
+        "verbatimModuleSyntax": true,
+        "noEmit": true,
+        "jsx": "react-jsx",
+        "strict": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "noFallthroughCasesInSwitch": true
     },
-    "exclude": [
-        "node_modules"
-    ]
+    "include": ["frontend/src"]
 }

@@ -1,0 +1,12 @@
+version: '3'
+
+tasks:
+  build:
+    desc: Build the Go server and React frontend image
+    cmds:
+      - docker compose build
+
+  run:
+    desc: Build and run the portal with Docker Compose
+    cmds:
+      - docker compose up --build

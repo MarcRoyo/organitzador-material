@@ -1,28 +1,21 @@
 {
   "name": "organitzador-material",
   "version": "1.0.0",
-  "description": "organitzador de material",
-  "homepage": "https://github.com/MarcRoyo/organitzador-material#readme",
-  "bugs": {
-    "url": "https://github.com/MarcRoyo/organitzador-material/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/MarcRoyo/organitzador-material.git"
-  },
-  "license": "ISC",
-  "author": "Marc Royo",
-  "type": "commonjs",
-  "main": "index.js",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "build": "tsc -p .",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsc --noEmit -p tsconfig.json && vite build"
   },
   "devDependencies": {
-    "typescript": "^5.9.3"
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.9.3",
+    "vite": "^6.0.0"
   },
   "dependencies": {
-    "fs": "^0.0.1-security",
-    "yaml": "^2.8.2"
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   }
 }

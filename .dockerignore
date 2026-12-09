@@ -1,0 +1,8 @@
+.git/
+node_modules/
+static/
+templates/
+data/
+build/
+material_ordenar.xlsx
+organitzador-material
