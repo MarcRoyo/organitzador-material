@@ -1,6 +1,7 @@
 services:
   web:
     build: .
+    user: "${DATA_UID:-1000}:${DATA_GID:-1000}"
     working_dir: /content
     ports:
       - "8080:8080"
@@ -12,8 +13,6 @@ services:
       - ./static/css:/content/static/css:ro
       - ./static/img:/content/static/img:ro
       - ./static/js:/content/static/js:ro
-      - materials-data:/data
+      - ./data:/data
+      - ./backups:/content/backups
     restart: unless-stopped
-
-volumes:
-  materials-data:

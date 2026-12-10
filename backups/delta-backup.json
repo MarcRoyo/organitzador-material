@@ -1,0 +1,989 @@
+{
+  "version": 1,
+  "materials": [],
+  "catalog": [
+    {
+      "slug": "climatizacion",
+      "label": "Climatització"
+    },
+    {
+      "slug": "accesorios-radiadores",
+      "label": "Accessoris per radiadors",
+      "parent": "climatizacion",
+      "products": [
+        {
+          "name": "Tapones y reductores para radiadores",
+          "reference": "tapones-radiadores",
+          "image": "taponesradiador.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "accesorios-caldera-gas",
+      "label": "Accessories per calderes de gas",
+      "parent": "climatizacion",
+      "products": [
+        {
+          "name": "Piezas de la caldera que se han cambiado y accesorios",
+          "reference": "piezas-caldera",
+          "image": "41t42X6u+nL._AC_SX679_.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "fontaneria",
+      "label": "Fontanería"
+    },
+    {
+      "slug": "wc-mecanismos-cisterna",
+      "label": "Mecanismos de cisterna",
+      "parent": "fontaneria",
+      "products": [
+        {
+          "name": "Botones pulsadores para sistemas de descarga de cisterma de WC",
+          "reference": "botones-pulsadores-cisterna",
+          "image": "boton.jpeg"
+        },
+        {
+          "name": "mecanismos descargadores completos o partes del descargador de cisterna de WC",
+          "reference": "descargadores-completos",
+          "image": "descargador.webp"
+        },
+        {
+          "name": "Accesorios pequeños sueltos asociados al mecanismo de descarga: arandelas, tuercas especiales, tornillos de agarre al inodoro, etc.",
+          "reference": "accesorios-descargadores",
+          "image": "41w3-5+sjaL._SX522_.jpg"
+        },
+        {
+          "name": "Trozos de descargadores: boya, trozos del mecanismo, etc",
+          "reference": "descargadores-trozos",
+          "image": "411VmAfG1CL._AC_SX679_.jpg"
+        },
+        {
+          "name": "Accesorios grandes sueltos asociados al mecanismo de descarga: arandela de plastico grande de debajo, goma negra, herramienta para collar arandela, etc",
+          "reference": "acc-descargadores-grandes",
+          "image": "386873-LEGRAND-1000.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "sifones-desague",
+      "label": "Sifones y accesorios de desagüe",
+      "parent": "fontaneria",
+      "products": [
+        {
+          "name": "Sifones tipo botella",
+          "reference": "sifon-botella",
+          "image": "sifon-botella-jimtem-s-69-1-1-2.jpg"
+        },
+        {
+          "name": "Sifones tipo curvo",
+          "reference": "sifon-curvo",
+          "image": "media.webp"
+        },
+        {
+          "name": "Enlace tubos lisos. Blanco y gris",
+          "reference": "enlace-tubos-lisos",
+          "image": "enlace-tubos-lisos.webp"
+        },
+        {
+          "name": "Tubos alargadores para sifones. Todos los colores y acabados",
+          "reference": "tubo-alargador",
+          "image": "tubo-alargador.webp"
+        },
+        {
+          "name": "Tuercas enlace pvc",
+          "reference": "tuercas-pvc",
+          "image": "tuerca-pvc-roscar-hembra_2.jpg"
+        },
+        {
+          "name": "Manguitos para desagüe inodoro, wc, cocina, etc.. Pvc. Con rosca. Todos los colores",
+          "reference": "manguitos-pvc-rosca",
+          "image": "enlaceconrosca.webp"
+        },
+        {
+          "name": "Enlace doble para desague lavadora",
+          "reference": "enlace-doble-lavadora",
+          "image": "enlace-doble-lavadora.webp"
+        },
+        {
+          "name": "Enlace simple codo o formas distintas para desague lavadora y derivados",
+          "reference": "enlace-simple-codo",
+          "image": "enlace-simple-codo.webp"
+        }
+      ]
+    },
+    {
+      "slug": "sumideros",
+      "label": "Sumideros",
+      "parent": "fontaneria",
+      "products": [
+        {
+          "name": "Sumidores de tipo sifonico",
+          "reference": "sumideros-sifonicos",
+          "image": "sumiderosifonico.webp"
+        }
+      ]
+    },
+    {
+      "slug": "valvulas-desague",
+      "label": "Válvulas de desagüe",
+      "parent": "fontaneria",
+      "products": [
+        {
+          "name": "Valvulas tipo click",
+          "reference": "valvulas-click",
+          "image": "valvulaclick.webp"
+        },
+        {
+          "name": "Restos valvulas desague y desagues",
+          "reference": "restos-desagues",
+          "image": "valvula-desague-para-fregaderos.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "latiguillos",
+      "label": "Latiguillos y ducha",
+      "parent": "fontaneria",
+      "products": [
+        {
+          "name": "Latiguillo de fontanería flexible de agua para cisterna wc, grifo lavabo o fregadero de cocina o baño. Acero inoxidable.",
+          "reference": "latiguillos-acero-inoxidable",
+          "image": "tubflexible.png"
+        },
+        {
+          "name": "Flexos para ducha y sus accesorios",
+          "reference": "flexos-ducha",
+          "image": "flexos-ducha.jpeg"
+        },
+        {
+          "name": "Alcachofas para la ducha",
+          "reference": "alcachofas-ducha",
+          "image": "alcachofas-ducha.jpeg"
+        },
+        {
+          "name": "Latiguillos para la lavadora",
+          "reference": "latiguillos-lavadora",
+          "image": "61VBijb5ZOL._AC_SX679_.jpg"
+        },
+        {
+          "name": "Tubos de desague flexibles",
+          "reference": "tubos-desague-flexible",
+          "image": "8435574219558_1.jpg"
+        },
+        {
+          "name": "Soporte de plastico para colgar tubo flexible de desague",
+          "reference": "soporte-curvo-tubo",
+          "image": "41+tE44VEYL._AC_SX679_.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "juntas",
+      "label": "Juntas cónicas",
+      "parent": "fontaneria",
+      "products": [
+        {
+          "name": "juntas y gomas union juntas de estanqueidad para grifos y tuberias",
+          "reference": "juntas-varias",
+          "image": "juntawc.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "griferia-paso",
+      "label": "Grifería de paso",
+      "parent": "fontaneria",
+      "products": [
+        {
+          "name": "Valvula o llave de paso de agua tipo palanca",
+          "reference": "valvula-palanca",
+          "image": "3021 06.jpeg"
+        },
+        {
+          "name": "Valvula de palomilla",
+          "reference": "valvula-palomilla",
+          "image": "valvulapalomilla.jpeg"
+        },
+        {
+          "name": "Llave de paso de agua de mariposa",
+          "reference": "llave-mariposa",
+          "image": "valvula-mariposa-Arco.png"
+        },
+        {
+          "name": "Llave de paso de agua de globo o de asiento plano",
+          "reference": "llave-globo",
+          "image": "valvulamanualdeglobo.webp"
+        },
+        {
+          "name": "Llave de paso de agua o válvula de cuña o compuerta",
+          "reference": "llave-compuerta",
+          "image": "valvula-de-copuerta.png"
+        },
+        {
+          "name": "Llave de paso de agua de bola o de cono giratorio",
+          "reference": "llave-bola",
+          "image": "valvula-de-bola.png"
+        },
+        {
+          "name": "Llave de paso de agua de diafragma",
+          "reference": "llave-diafragma",
+          "image": "Válvula-Diafragma-sigaltec.jpg"
+        },
+        {
+          "name": "Las llaves de corte de escuadra",
+          "reference": "llave-escuadra",
+          "image": "valvula-de-escuadra-arco.png"
+        },
+        {
+          "name": "embellecedores y piezas montaje llave de empotrar en pared",
+          "reference": "piezas-llave-empotrar",
+          "image": "embellecedor_llave_emptrar.webp"
+        }
+      ]
+    },
+    {
+      "slug": "evacuacion-agua",
+      "label": "Evacuación de agua",
+      "parent": "fontaneria",
+      "products": [
+        {
+          "name": "Tubos pvc evacuacion flexibles",
+          "reference": "tubo-pvc-flexible",
+          "image": "tubo-pvc-flexible.jpg"
+        },
+        {
+          "name": "Manguitos dual PVC flexibles",
+          "reference": "manguitos-pvc-flexibles",
+          "image": "manguitopvc.jpeg"
+        },
+        {
+          "name": "Manga flexible y parecidos",
+          "reference": "manga-flexible",
+          "image": "mangaextensible.jpeg"
+        },
+        {
+          "name": "Tubos pvc evacuación rigidos",
+          "reference": "tubo-pvc-rigido",
+          "image": "tuboblancorigido.jpeg"
+        },
+        {
+          "name": "Manguitos para desagüe de inodoro pvc, con muescas de adaptación. Trozos. Blancos y grises",
+          "reference": "manguitos-pvc-desgues-rigidos",
+          "image": "12.webp"
+        },
+        {
+          "name": "Tapones reduccion tubos",
+          "reference": "tapon-reduccion-tubos",
+          "image": "tapon-reduccion-tubos.jpeg"
+        },
+        {
+          "name": "Mangueras flexibles drenaje, que conservan la forma. Sobretodo negras",
+          "reference": "mangueras-flexibles-drenaje",
+          "image": "S50ea219a68cb467e96d1853d9212f97d5.jpeg_640x640q75.jpeg_.avif"
+        }
+      ]
+    },
+    {
+      "slug": "accesorios-fontaneria",
+      "label": "Accesorios de fontanería",
+      "parent": "fontaneria",
+      "products": [
+        {
+          "name": "Tapones hexagonales para fontaneria",
+          "reference": "tapon-hexagonal",
+          "image": "tapon-hexagonal.jpeg"
+        },
+        {
+          "name": "racores de laton de 3/4",
+          "reference": "racores-laton-34",
+          "image": "racor34.webp"
+        },
+        {
+          "name": "racores de laton de 3/8",
+          "reference": "racores-laton-38",
+          "image": "racor38.webp"
+        },
+        {
+          "name": "adaptador de 3/4 a 3/8 laton",
+          "reference": "adaptador-laton-34-38",
+          "image": "51cha4iNaoL._AC_SY300_SX300_QL70_ML2_.jpg"
+        },
+        {
+          "name": "codo laton 3/8",
+          "reference": "codo-laton-38",
+          "image": "codo-de-laton-roscado-90-h-h-3-4.webp"
+        }
+      ]
+    },
+    {
+      "slug": "electrodomesticos",
+      "label": "Electrodomésticos"
+    },
+    {
+      "slug": "telefons-fixes",
+      "label": "Teléfonos fijos",
+      "parent": "electrodomesticos"
+    },
+    {
+      "slug": "planxes",
+      "label": "Planchas",
+      "parent": "electrodomesticos"
+    },
+    {
+      "slug": "accesorios-congelador",
+      "label": "Accesorios para congeladores",
+      "parent": "electrodomesticos"
+    },
+    {
+      "slug": "soportes-pantalla-pared",
+      "label": "Soportes de pared para pantallas",
+      "parent": "electrodomesticos"
+    },
+    {
+      "slug": "microfonos",
+      "label": "Micrófonos",
+      "parent": "electrodomesticos"
+    },
+    {
+      "slug": "mecanismos-elect-antiguos",
+      "label": "Mecanismos electrónicos antiguos",
+      "parent": "electrodomesticos"
+    },
+    {
+      "slug": "portes-finestres",
+      "label": "Puertes i finestres"
+    },
+    {
+      "slug": "poms",
+      "label": "Poms",
+      "parent": "portes-finestres"
+    },
+    {
+      "slug": "tiradors",
+      "label": "Tiradors",
+      "parent": "portes-finestres"
+    },
+    {
+      "slug": "maniveles-porticons",
+      "label": "Maniveles porticons",
+      "parent": "portes-finestres"
+    },
+    {
+      "slug": "tanques-especials",
+      "label": "Tanques especials",
+      "parent": "portes-finestres"
+    },
+    {
+      "slug": "accessoris-porticons",
+      "label": "Accessoris porticons",
+      "parent": "portes-finestres"
+    },
+    {
+      "slug": "accessoris-finestres-alumini",
+      "label": "Accessoris finestres d'alumini",
+      "parent": "portes-finestres"
+    },
+    {
+      "slug": "accessoris-panys",
+      "label": "Accessoris panys",
+      "parent": "portes-finestres"
+    },
+    {
+      "slug": "panys-electrics",
+      "label": "Panys electrics",
+      "parent": "portes-finestres"
+    },
+    {
+      "slug": "material-bicicleta",
+      "label": "Material bicicleta"
+    },
+    {
+      "slug": "caballets",
+      "label": "Caballets",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "tijes",
+      "label": "Tijes i tijes telescòpiques",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "manillars",
+      "label": "Manillars",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "llums-frontals",
+      "label": "Llums i frontals",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "adaptadors-frontals",
+      "label": "Adaptadors per frontals i per llums",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "cables-fundes",
+      "label": "Cables i fundes",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "seients",
+      "label": "Seients",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "plats-bieles",
+      "label": "Plats i bieles",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "bosses-seient",
+      "label": "Bosses darrere del seient",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "manetes-frens-hidraulic",
+      "label": "Manetes i frens hidràulics",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "potencies",
+      "label": "Potencies",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "manetes-fre",
+      "label": "Manetes de fre",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "manetes-canvi-tija",
+      "label": "Manetes de canvi i de tija",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "protector-biketrial",
+      "label": "Protector per biketrial",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "cadenes",
+      "label": "Cadenes",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "porta-bidons",
+      "label": "Porta bidons",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "canvis-desviadors",
+      "label": "Canvis i desvidadors de plats",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "tanques-roda",
+      "label": "Tanques per la roda",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "cantilevers-frens-pastilles",
+      "label": "Cantilevers frens pastilles",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "punys",
+      "label": "Punys",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "conta-quilometres",
+      "label": "Conta-quilòmetres i adaptadors gps i llums",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "reflectors-bocines",
+      "label": "Reflectors i bocines",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "manxes",
+      "label": "Manxes",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "espumes-casc",
+      "label": "Espumes per el casc",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "pastilles-fre",
+      "label": "Pastilles per el fre hidràulic gastades",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "nuclis-pinyons",
+      "label": "Nuclis de piñons de la roda",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "pinyons",
+      "label": "Piñons de la roda",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "direccions",
+      "label": "Direccions i peces tub direcció",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "bisos-varis",
+      "label": "Bisos i peces petites per classificar",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "pedals",
+      "label": "Pedals i pedals automàtics",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "cales",
+      "label": "Cales de pedal i accessoris de cala",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "peces-coberta",
+      "label": "Fons coberta, peces tubeless i derivats",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "kits-purgat-fre",
+      "label": "Kits purgat frens hidràulics (excepte oli)",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "fundes-ulleres",
+      "label": "Fundes per ulleres de sol, petites ulleres i derivats",
+      "parent": "material-bicicleta"
+    },
+    {
+      "slug": "electricidad",
+      "label": "Electricitat"
+    },
+    {
+      "slug": "tubs-electricitat-i-instalacions-pvc",
+      "label": "Tubs electricitat i instalacions PVC",
+      "parent": "electricidad"
+    },
+    {
+      "slug": "abracaderes-corves-i-accesoris",
+      "label": "Abraçaderes, corves i accesoris",
+      "parent": "electricidad"
+    },
+    {
+      "slug": "caixes-d-empotrar-electricitat",
+      "label": "Caixes d'empotrar electricitat",
+      "parent": "electricidad"
+    },
+    {
+      "slug": "regletes-conexions-electricitat",
+      "label": "Regletes conexions electricitat",
+      "parent": "electricidad",
+      "products": [
+        {
+          "name": "Regletas de conexion estándar varios tamaños y principalmente blancas",
+          "reference": "regletas-estandar",
+          "image": "regletes-estandard.png"
+        },
+        {
+          "name": "Capuchones de conexion",
+          "reference": "capuchones-conexion",
+          "image": "capuchones-conexion.png"
+        }
+      ]
+    }
+  ],
+  "repositories": [
+    {
+      "reference": "RP0001",
+      "description": "Caixa de plastic grossa, amb tapa rosa i amb la etiqueta"
+    },
+    {
+      "reference": "RP0002",
+      "description": "Caixa de plastic mitjana, amb la etiqueta"
+    },
+    {
+      "reference": "RP0003",
+      "description": "Caixa de plastic mitjana, amb la etiqueta"
+    },
+    {
+      "reference": "RP0004",
+      "description": "Caixa de plastic grossa, amb tapa taronja i amb la etiqueta"
+    },
+    {
+      "reference": "RP0005",
+      "description": "Caixa de plastic mitjana tapa blava, amb la etiqueta"
+    },
+    {
+      "reference": "RP0006",
+      "description": "Caixa verda grossa de verdures, amb la etiqueta"
+    },
+    {
+      "reference": "RP0007",
+      "description": "Caixa verda grossa de verdures, amb la etiqueta"
+    },
+    {
+      "reference": "RP0008",
+      "description": "Caixa verda grossa de verdures, amb la etiqueta"
+    },
+    {
+      "reference": "RP0009",
+      "description": "Caixa negra mitjana de verdures, amb la etiqueta"
+    },
+    {
+      "reference": "RP0010",
+      "description": "Caixa de plastic transparent amb etiqueta"
+    }
+  ],
+  "repository_assignments": [
+    {
+      "repository": "RP0003",
+      "category": "climatizacion",
+      "subcategory": "accesorios-radiadores",
+      "tertiary": "tapones-radiadores"
+    },
+    {
+      "repository": "RP0003",
+      "category": "climatizacion",
+      "subcategory": "accesorios-caldera-gas",
+      "tertiary": "piezas-caldera"
+    },
+    {
+      "repository": "RP0001",
+      "category": "fontaneria",
+      "subcategory": "wc-mecanismos-cisterna",
+      "tertiary": "descargadores-completos"
+    },
+    {
+      "repository": "RP0001",
+      "category": "fontaneria",
+      "subcategory": "wc-mecanismos-cisterna",
+      "tertiary": "botones-pulsadores-cisterna"
+    },
+    {
+      "repository": "RP0001",
+      "category": "fontaneria",
+      "subcategory": "wc-mecanismos-cisterna",
+      "tertiary": "accesorios-descargadores"
+    },
+    {
+      "repository": "RP0001",
+      "category": "fontaneria",
+      "subcategory": "wc-mecanismos-cisterna",
+      "tertiary": "descargadores-trozos"
+    },
+    {
+      "repository": "RP0001",
+      "category": "fontaneria",
+      "subcategory": "wc-mecanismos-cisterna",
+      "tertiary": "acc-descargadores-grandes"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "sifones-desague",
+      "tertiary": "sifon-botella"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "sifones-desague",
+      "tertiary": "sifon-curvo"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "sifones-desague",
+      "tertiary": "enlace-tubos-lisos"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "sifones-desague",
+      "tertiary": "tubo-alargador"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "sifones-desague",
+      "tertiary": "tuercas-pvc"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "sifones-desague",
+      "tertiary": "manguitos-pvc-rosca"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "sifones-desague",
+      "tertiary": "enlace-doble-lavadora"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "sifones-desague",
+      "tertiary": "enlace-simple-codo"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "sumideros",
+      "tertiary": "sumideros-sifonicos"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "valvulas-desague",
+      "tertiary": "valvulas-click"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "valvulas-desague",
+      "tertiary": "restos-desagues"
+    },
+    {
+      "repository": "RP0001",
+      "category": "fontaneria",
+      "subcategory": "latiguillos",
+      "tertiary": "latiguillos-acero-inoxidable"
+    },
+    {
+      "repository": "RP0003",
+      "category": "fontaneria",
+      "subcategory": "latiguillos",
+      "tertiary": "flexos-ducha"
+    },
+    {
+      "repository": "RP0003",
+      "category": "fontaneria",
+      "subcategory": "latiguillos",
+      "tertiary": "alcachofas-ducha"
+    },
+    {
+      "repository": "RP0003",
+      "category": "fontaneria",
+      "subcategory": "latiguillos",
+      "tertiary": "latiguillos-lavadora"
+    },
+    {
+      "repository": "RP0003",
+      "category": "fontaneria",
+      "subcategory": "latiguillos",
+      "tertiary": "tubos-desague-flexible"
+    },
+    {
+      "repository": "RP0003",
+      "category": "fontaneria",
+      "subcategory": "latiguillos",
+      "tertiary": "soporte-curvo-tubo"
+    },
+    {
+      "repository": "RP0003",
+      "category": "fontaneria",
+      "subcategory": "juntas",
+      "tertiary": "juntas-varias"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "griferia-paso",
+      "tertiary": "valvula-palanca"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "griferia-paso",
+      "tertiary": "valvula-palomilla"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "griferia-paso",
+      "tertiary": "llave-mariposa"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "griferia-paso",
+      "tertiary": "llave-globo"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "griferia-paso",
+      "tertiary": "llave-compuerta"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "griferia-paso",
+      "tertiary": "llave-bola"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "griferia-paso",
+      "tertiary": "llave-diafragma"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "griferia-paso",
+      "tertiary": "llave-escuadra"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "griferia-paso",
+      "tertiary": "piezas-llave-empotrar"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "evacuacion-agua",
+      "tertiary": "tubo-pvc-flexible"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "evacuacion-agua",
+      "tertiary": "manguitos-pvc-flexibles"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "evacuacion-agua",
+      "tertiary": "manga-flexible"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "evacuacion-agua",
+      "tertiary": "tubo-pvc-rigido"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "evacuacion-agua",
+      "tertiary": "manguitos-pvc-desgues-rigidos"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "evacuacion-agua",
+      "tertiary": "tapon-reduccion-tubos"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "evacuacion-agua",
+      "tertiary": "mangueras-flexibles-drenaje"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "accesorios-fontaneria",
+      "tertiary": "tapon-hexagonal"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "accesorios-fontaneria",
+      "tertiary": "racores-laton-34"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "accesorios-fontaneria",
+      "tertiary": "racores-laton-38"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "accesorios-fontaneria",
+      "tertiary": "adaptador-laton-34-38"
+    },
+    {
+      "repository": "RP0002",
+      "category": "fontaneria",
+      "subcategory": "accesorios-fontaneria",
+      "tertiary": "codo-laton-38"
+    },
+    {
+      "repository": "RP0004",
+      "category": "electrodomesticos",
+      "subcategory": "telefons-fixes",
+      "tertiary": ""
+    },
+    {
+      "repository": "RP0004",
+      "category": "electrodomesticos",
+      "subcategory": "planxes",
+      "tertiary": ""
+    },
+    {
+      "repository": "RP0004",
+      "category": "electrodomesticos",
+      "subcategory": "accesorios-congelador",
+      "tertiary": ""
+    },
+    {
+      "repository": "RP0004",
+      "category": "electrodomesticos",
+      "subcategory": "soportes-pantalla-pared",
+      "tertiary": ""
+    },
+    {
+      "repository": "RP0004",
+      "category": "electrodomesticos",
+      "subcategory": "microfonos",
+      "tertiary": ""
+    },
+    {
+      "repository": "RP0004",
+      "category": "electrodomesticos",
+      "subcategory": "mecanismos-elect-antiguos",
+      "tertiary": ""
+    },
+    {
+      "repository": "RP0010",
+      "category": "electricidad",
+      "subcategory": "tubs-electricitat-i-instalacions-pvc",
+      "tertiary": ""
+    },
+    {
+      "repository": "RP0010",
+      "category": "electricidad",
+      "subcategory": "abracaderes-corves-i-accesoris",
+      "tertiary": ""
+    },
+    {
+      "repository": "RP0010",
+      "category": "electricidad",
+      "subcategory": "caixes-d-empotrar-electricitat",
+      "tertiary": ""
+    },
+    {
+      "repository": "RP0010",
+      "category": "electricidad",
+      "subcategory": "regletes-conexions-electricitat",
+      "tertiary": ""
+    }
+  ]
+}

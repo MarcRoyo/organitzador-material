@@ -1,3 +1,4 @@
+import { useState, type FormEvent } from "react";
 import { Boxes, ChevronRight } from "lucide-react";
 import { assignmentKey, assignmentTarget, type RepositoryAssignment } from "./assignments";
 import type { CatalogSection } from "./catalog";
@@ -27,11 +28,79 @@ function groupContents(materials: Material[], sections: CatalogSection[]) {
   return categories;
 }
 
-export function Repositories({ repositories, repository, sections, assignments }: {
+const repositoryAdminPath = "/admin/repositorios";
+
+function RepositoryActions({ repository }: { repository?: Repository }) {
+  const [editing, setEditing] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const endpoint = repository ? `/api/repositories/${encodeURIComponent(repository.reference)}` : "/api/repositories";
+
+  async function save(method: "POST" | "PATCH" | "DELETE", data?: FormData) {
+    setBusy(true);
+    setError("");
+    try {
+      const response = await fetch(endpoint, {
+        method,
+        ...(data && { headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(data)) }),
+      });
+      if (!response.ok) {
+        const result = await response.json().catch(() => null);
+        throw new Error(result?.error || "No se pudo completar la operación.");
+      }
+      window.location.assign(method === "PATCH" && repository ? `${repositoryAdminPath}/${repository.reference}` : repositoryAdminPath);
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : "No se pudo completar la operación.");
+      setBusy(false);
+    }
+  }
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    void save(repository ? "PATCH" : "POST", new FormData(event.currentTarget));
+  }
+
+  return (
+    <section className="panel repository-panel">
+      <div className="admin-content">
+        <div className="form-actions">
+          <button className="primary-button" type="button" disabled={busy} aria-expanded={editing}
+            onClick={() => { setEditing(!editing); setError(""); }}>
+            {editing ? "Cancelar" : repository ? "Editar repositorio" : "Añadir repositorio"}
+          </button>
+          {repository && !editing && (
+            <button className="text-button" type="button" disabled={busy} onClick={() => {
+              if (window.confirm(`¿Eliminar el repositorio ${repository.reference}?`)) void save("DELETE");
+            }}>Eliminar repositorio</button>
+          )}
+        </div>
+        {editing && (
+          <form className="material-form" onSubmit={submit}>
+            {!repository && (
+              <label className="form-field"><span>Referencia</span>
+                <input name="reference" required maxLength={80} pattern="[A-Za-z0-9][A-Za-z0-9_\-]*" />
+              </label>
+            )}
+            <label className="form-field"><span>Descripción</span>
+              <input name="description" required maxLength={1000} defaultValue={repository?.description} />
+            </label>
+            <div className="form-actions">
+              <button className="primary-button" type="submit" disabled={busy}>Guardar repositorio</button>
+            </div>
+          </form>
+        )}
+        {error && <p role="alert">{error}</p>}
+      </div>
+    </section>
+  );
+}
+
+export function Repositories({ repositories, repository, sections, assignments, admin = false }: {
   repositories: Repository[];
   repository?: Repository;
   sections: CatalogSection[];
   assignments: RepositoryAssignment[];
+  admin?: boolean;
 }) {
   const { materials, loading, error } = useMaterials();
   const contents = new Map<string, Material[]>();
@@ -47,13 +116,14 @@ export function Repositories({ repositories, repository, sections, assignments }
   if (!repository) {
     return (
       <>
+        {admin && <RepositoryActions />}
         {error && <p role="alert">{error}</p>}
         <div className="catalog-grid">
           {repositories.map(({ reference, description }) => {
             const count = contents.get(reference)?.length ?? 0;
             const assignmentCount = assignments.filter((assignment) => assignment.repository === reference).length;
             return (
-              <a className="catalog-tile repository-tile" href={`/repositorios/${reference}`} key={reference}>
+              <a className="catalog-tile repository-tile" href={`${admin ? repositoryAdminPath : "/repositorios"}/${reference}`} key={reference}>
                 <span className="metric-icon"><Boxes aria-hidden="true" size={20} /></span>
                 <span><strong>{reference}</strong><small lang="ca">{description}</small>
                   {assignmentCount > 0 && <small>{assignmentCount} {assignmentCount === 1 ? "asignación de catálogo" : "asignaciones de catálogo"}</small>}
@@ -73,6 +143,7 @@ export function Repositories({ repositories, repository, sections, assignments }
 
   return (
     <>
+      {admin && <RepositoryActions repository={repository} />}
       {rules.length > 0 && (
         <section className="panel repository-panel">
           <div className="panel-heading"><h2>Asignaciones del catálogo</h2></div>

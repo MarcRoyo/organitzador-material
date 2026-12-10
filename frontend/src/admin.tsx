@@ -6,7 +6,6 @@ import { materialClassification, repositoryFor, useMaterials, type Material, typ
 
 type AdminProps = {
   sections: CatalogSection[];
-  repositories: Repository[];
   loading: boolean;
   error: string;
   reload: () => Promise<void>;
@@ -17,7 +16,7 @@ function slugFromLabel(label: string) {
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-export function Admin({ sections, repositories, loading, error, reload }: AdminProps) {
+export function CatalogAdmin({ sections, loading, error, reload }: AdminProps) {
   const [draft, setDraft] = useState<CatalogSection>();
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -100,7 +99,6 @@ export function Admin({ sections, repositories, loading, error, reload }: AdminP
 
   return (
     <>
-      <header className="page-heading"><h1>Administración</h1></header>
       <section className="panel admin-panel">
         <div className="panel-heading">
           <h2>Secciones del catálogo</h2>
@@ -161,12 +159,11 @@ export function Admin({ sections, repositories, loading, error, reload }: AdminP
           </ul>
         </div>
       </section>
-      <MaterialAdmin sections={sections} repositories={repositories} />
     </>
   );
 }
 
-function MaterialAdmin({ sections, repositories }: { sections: CatalogSection[]; repositories: Repository[] }) {
+export function MaterialAdmin({ sections, repositories }: { sections: CatalogSection[]; repositories: Repository[] }) {
   const { materials, loading, error, reload } = useMaterials();
   const [selectedID, setSelectedID] = useState("");
   const selected = materials.find(({ id }) => id === selectedID);

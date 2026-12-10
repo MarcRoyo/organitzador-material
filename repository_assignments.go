@@ -129,12 +129,16 @@ func (a repositoryAssignment) valid(sections []catalogSection, repositories []re
 		}))
 }
 
-func registerAssignmentRoutes(r *gin.Engine, store *assignmentStore, catalog *catalogStore, repositories []repository) {
+func registerAssignmentRoutes(r *gin.Engine, store *assignmentStore, catalog *catalogStore, repositories *repositoryStore) {
 	r.GET("/api/repository-assignments", func(c *gin.Context) { c.JSON(http.StatusOK, store.list()) })
 	mutate := func(remove bool) gin.HandlerFunc {
 		return func(c *gin.Context) {
 			var assignment repositoryAssignment
-			if err := c.ShouldBindJSON(&assignment); err != nil || (!remove && !assignment.valid(catalog.list(), repositories)) {
+			if !remove {
+				repositories.mu.RLock()
+				defer repositories.mu.RUnlock()
+			}
+			if err := c.ShouldBindJSON(&assignment); err != nil || (!remove && !assignment.valid(catalog.list(), repositories.repositories)) {
 				c.JSON(http.StatusBadRequest, gin.H{"error": "Selecciona un repositorio y una ruta válida del catálogo."})
 				return
 			}

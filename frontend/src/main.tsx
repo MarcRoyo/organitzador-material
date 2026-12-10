@@ -8,6 +8,7 @@ import {
   Check,
   ChevronDown,
   ChevronRight,
+  DatabaseBackup,
   CircleAlert,
   CircleCheck,
   DoorOpen,
@@ -23,8 +24,9 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import { Admin } from "./admin";
+import { CatalogAdmin, MaterialAdmin } from "./admin";
 import { AssignmentAdmin, assignmentTarget, RepositoryLinks, type RepositoryAssignment } from "./assignments";
+import { BackupAdmin } from "./backups";
 import { productImage, type CatalogProduct, type CatalogSection } from "./catalog";
 import { CatalogMaterials, MaterialLocation, materialClassification, useMaterials, type Repository } from "./inventory";
 import { Repositories } from "./repositories";
@@ -388,6 +390,14 @@ function Catalog({ sections, loading, error, repositories, assignments, assignme
   );
 }
 
+const adminSections = [
+  { path: "/admin/repositorios", title: "Administrar repositorios", Icon: Boxes },
+  { path: "/admin/asignaciones", title: "Asignaciones de repositorios al catálogo", Icon: MapPin },
+  { path: "/admin/catalogo", title: "Administración del catálogo", Icon: Grid2X2 },
+  { path: "/admin/materiales", title: "Administrar materiales", Icon: Package },
+  { path: "/admin/copias-de-seguridad", title: "Copias de seguridad", Icon: DatabaseBackup },
+];
+
 function App() {
   const [sections, setSections] = useState<CatalogSection[]>([]);
   const [repositories, setRepositories] = useState<Repository[]>([]);
@@ -456,12 +466,52 @@ function App() {
       </PortalLayout>
     );
   }
-  if (path === "/admin") {
+  if (path === "/admin" || path.startsWith("/admin/")) {
+    const repositorySection = adminSections[0];
+    const repositoryDetail = path.startsWith(`${repositorySection.path}/`);
+    const section = repositoryDetail ? repositorySection : adminSections.find((entry) => entry.path === path);
+    const repository = repositoryDetail
+      ? repositories.find(({ reference }) => path === `${repositorySection.path}/${reference}`)
+      : undefined;
+    const title = repository?.reference ?? section?.title ?? "Administración";
+    const back = repositoryDetail ? repositorySection.path : "/admin";
+
     return (
-      <PortalLayout admin categories={sections.filter(({ parent }) => !parent)} breadcrumb={<strong>Admin</strong>}>
-        <AssignmentAdmin assignments={assignments} sections={sections} repositories={repositories} loading={loading || assignmentsLoading || repositoriesLoading}
-          error={assignmentsError || error || repositoriesError} reload={loadAssignments} />
-        <Admin sections={sections} loading={loading} error={error} reload={loadCatalog} repositories={repositories} />
+      <PortalLayout admin categories={sections.filter(({ parent }) => !parent)} breadcrumb={section
+        ? <><a href="/admin">Admin</a><ChevronRight aria-hidden="true" size={15} />
+          {repositoryDetail && <><a href={repositorySection.path}>{repositorySection.title}</a><ChevronRight aria-hidden="true" size={15} /></>}
+          <strong aria-current="page">{repositoryDetail && !repository ? "Repositorio" : title}</strong></>
+        : <strong>Admin</strong>}>
+        {section && <a className="back-link" href={back}><ArrowLeft aria-hidden="true" size={17} /> {repositoryDetail ? "Volver a repositorios" : "Volver a Admin"}</a>}
+        <header className="page-heading"><div><h1>{title}</h1>{repository && <p className="page-subtitle" lang="ca">{repository.description}</p>}</div></header>
+        {path === "/admin" && (
+          <div className="catalog-grid">
+            {adminSections.map(({ path, title, Icon }) => (
+              <a className="catalog-tile" href={path} key={path}>
+                <span className="metric-icon"><Icon aria-hidden="true" size={20} /></span>
+                <span><strong>{title}</strong></span>
+                <ChevronRight className="tile-chevron" aria-hidden="true" size={18} />
+              </a>
+            ))}
+          </div>
+        )}
+        {section === repositorySection && (
+          repositoriesLoading ? <p role="status">Cargando repositorios…</p> :
+          repositoriesError ? <p role="alert">{repositoriesError}</p> :
+          repositoryDetail && !repository ? <p>Este repositorio no está disponible.</p> :
+          <Repositories admin repositories={repositories} repository={repository} sections={sections} assignments={visibleAssignments} />
+        )}
+        {path === "/admin/asignaciones" && (
+          <AssignmentAdmin assignments={assignments} sections={sections} repositories={repositories}
+            loading={loading || assignmentsLoading || repositoriesLoading} error={assignmentsError || error || repositoriesError} reload={loadAssignments} />
+        )}
+        {path === "/admin/catalogo" && <CatalogAdmin sections={sections} loading={loading} error={error} reload={loadCatalog} />}
+        {path === "/admin/copias-de-seguridad" && <BackupAdmin />}
+        {path === "/admin/materiales" && (
+          loading || repositoriesLoading ? <p role="status">Cargando datos de administración…</p> :
+          error || repositoriesError ? <p role="alert">{error || repositoriesError}</p> :
+          <MaterialAdmin sections={sections} repositories={repositories} />
+        )}
       </PortalLayout>
     );
   }

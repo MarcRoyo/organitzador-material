@@ -21,9 +21,12 @@ docker compose down
 ```
 
 Compose monta los archivos de contenido en `/content` en modo de solo lectura.
-`config.yml` define `delta_data_path: "/data"`. Docker monta ahí el volumen
-persistente `materials-data`. Para ejecutar el backend fuera del contenedor,
-puedes indicar una ruta local absoluta o relativa a `config.yml`.
+`config.yml` define `delta_data_path: "/data"`. Docker monta la carpeta local
+`./data` en esa ruta. Las tablas Delta quedan visibles en `data/`, que Git ignora.
+El proceso usa UID y GID `1000:1000` por defecto. Si tu usuario tiene otros
+valores, exporta `DATA_UID=$(id -u)` y `DATA_GID=$(id -g)` antes de iniciar
+Compose para que el proceso pueda escribir en esa carpeta. Para ejecutar el backend
+fuera del contenedor, puedes indicar una ruta local absoluta o relativa a `config.yml`.
 
 Al crear las tablas de inventario y catálogo, el backend importa
 `materials.json` y `catalog.json` si existen en ese directorio y conserva los

@@ -75,13 +75,22 @@ func main() {
 		log.Fatalf("failed to initialize catalog: %v", err)
 	}
 
-	repositories, err := loadRepositories(filepath.Join(filepath.Dir(dataPath), "repositories.delta"))
+	repositories, err := newRepositoryStore(filepath.Join(filepath.Dir(dataPath), "repositories.delta"))
 	if err != nil {
 		log.Fatalf("failed to initialize repositories: %v", err)
 	}
 	assignments, err := newAssignmentStore(filepath.Join(filepath.Dir(dataPath), "repository_assignments.delta"))
 	if err != nil {
 		log.Fatalf("failed to initialize repository assignments: %v", err)
+	}
+
+	backups := backupStore{
+		path:         filepath.Join(contentPath, "backups", backupFilename),
+		recoveryPath: filepath.Join(filepath.Dir(dataPath), ".restore-pending.json"),
+		materials:    store, catalog: catalog, repositories: repositories, assignments: assignments,
+	}
+	if err := backups.recover(); err != nil {
+		log.Fatalf("failed to recover interrupted restore: %v", err)
 	}
 
 	// Create a Gin router with default middleware (logger and recovery)
@@ -95,24 +104,25 @@ func main() {
 
 	// Serve the same React entry point for the inventory and catalog pages.
 	portalIndex := filepath.Join(staticPath, "portal", "index.html")
-	for _, path := range []string{"/", "/catalogo", "/index", "/admin", "/repositorios"} {
+	for _, path := range []string{"/", "/catalogo", "/index", "/admin", "/admin/repositorios", "/admin/asignaciones", "/admin/catalogo", "/admin/materiales", "/admin/copias-de-seguridad", "/repositorios"} {
 		r.StaticFile(path, portalIndex)
 	}
 	registerCatalogRoutes(r, catalog)
 	registerAssignmentRoutes(r, assignments, catalog, repositories)
 
-	r.GET("/api/repositories", func(c *gin.Context) {
-		c.JSON(http.StatusOK, repositories)
-	})
-	r.GET("/repositorios/:reference", func(c *gin.Context) {
-		for _, repository := range repositories {
+	registerRepositoryRoutes(r, repositories, store, assignments)
+	registerBackupRoutes(r, backups)
+	repositoryPage := func(c *gin.Context) {
+		for _, repository := range repositories.list() {
 			if repository.Reference == c.Param("reference") {
 				c.File(portalIndex)
 				return
 			}
 		}
 		c.AbortWithStatus(http.StatusNotFound)
-	})
+	}
+	r.GET("/repositorios/:reference", repositoryPage)
+	r.GET("/admin/repositorios/:reference", repositoryPage)
 
 	// Define a simple GET endpoint
 	r.GET("/ping", func(c *gin.Context) {

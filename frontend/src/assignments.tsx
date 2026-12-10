@@ -90,7 +90,6 @@ export function AssignmentAdmin({ assignments, sections, repositories, loading, 
 
   return (
     <section className="panel admin-panel">
-      <div className="panel-heading"><h2>Asignaciones de repositorios al catálogo</h2></div>
       <div className="admin-content">
         {error && <p className="error-banner" role="alert">{error}</p>}
         {errorMessage && <p className="error-banner" role="alert">{errorMessage}</p>}
